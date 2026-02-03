@@ -43,12 +43,23 @@ function IpFilter({ value, onChange, onFieldChange, filterField }: Props) {
         <option value="domainType">Company Type</option>
         <option value="type">Type</option>
       </select>
-      <input
-        placeholder="Filter..."
-        value={value}
-        onChange={handleFilterChange}
-        className={`filter-input ${showError ? "input-error" : ""}`}
-      />
+      <div className="input-with-clear">
+        <input
+          placeholder="Filter..."
+          value={value}
+          onChange={handleFilterChange}
+          className={`filter-input ${showError ? "input-error" : ""}`}
+        />
+        {value.length > 0 && (
+          <button 
+            className="input-clear-btn"
+            onClick={() => onChange("")}
+            type="button"
+          >
+            X
+          </button>
+        )}
+      </div>
     </div>
   );
 }

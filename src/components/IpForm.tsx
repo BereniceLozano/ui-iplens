@@ -17,12 +17,23 @@ interface Props {
 
     return (
       <div className="controls">
-        <input
-          placeholder="Enter IP"
-          value={value}
-          onChange={handleChange}
-          className={showError ? "input-error" : ""}
-        />
+        <div className="input-with-clear">
+          <input
+            placeholder="Enter IP"
+            value={value}
+            onChange={handleChange}
+            className={showError ? "input-error" : ""}
+          />
+          {value.length > 0 && (
+            <button 
+              className="input-clear-btn"
+              onClick={() => onChange("")}
+              type="button"
+            >
+              X
+            </button>
+          )}
+        </div>
         <button onClick={onSubmit} disabled={!isValid || value.length === 0}>Search</button>
       </div>
     );

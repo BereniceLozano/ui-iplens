@@ -108,7 +108,6 @@ function IpMap({ data }: Props) {
             <Popup>
               <div>
                 <strong>IP:</strong> {ip.ip}<br />
-                <strong>Country:</strong> {ip.countryName}<br />
                 <strong>Domain:</strong> {ip.domain}
               </div>
             </Popup>
